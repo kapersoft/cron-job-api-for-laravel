@@ -3,7 +3,6 @@
 declare(strict_types=1);
 use Rector\Config\RectorConfig;
 use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
 use RectorLaravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
@@ -20,9 +19,6 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
         // naming: true,
-        instanceOf: true,
-        earlyReturn: true,
-        strictBooleans: true,
     )
     ->withSets([
         LaravelSetList::LARAVEL_120,
@@ -38,13 +34,10 @@ return RectorConfig::configure()
         // LaravelSetList::LARAVEL_IF_HELPERS,
         LaravelSetList::LARAVEL_LEGACY_FACTORIES_TO_CLASSES,
         // LaravelSetList::LARAVEL_STATIC_TO_INJECTION,
-        PHPUnitSetList::PHPUNIT_120,
+        PHPUnitSetList::COMPOSER_BASED,
     ])
     ->withSkip([
         __DIR__.'/src/Facades/CronJobApi.php',
-    ])
-    ->withRules([
-        DeclareStrictTypesRector::class,
     ])
     ->withImportNames(
         importNames: true,
